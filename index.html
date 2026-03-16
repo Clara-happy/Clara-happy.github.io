@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        /* 简单的页面样式，让主页看起来更整洁 */
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .lang-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .lang-btn:hover {
+            background-color: #003d82;
+        }
+        [data-lang="en"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 语言切换按钮 -->
+<button class="lang-btn" id="lang-switch">English</button>
+
+<div class="container">
+    <!-- 中文内容区块，使用 data-lang="zh" 标记 -->
+    <div data-lang="zh">
+        <h1>常默涵</h1>
+        <p><strong>学校/专业：</strong> 华东政法大学/ 金融学 本科</p>
+        <p><strong>研究兴趣/职业方向：</strong> 金融分析、合规管理、数据支持</p>
+        <p><strong>联系方式：</strong> mohan_chang@163.com</p>
+
+        <div class="section">
+            <h2>个人简介</h2>
+            <p>金融＋法律复合背景在读，扎实掌握金融基础与合规逻辑，擅长财务分析与数据整理，致力于用专业能力助力金融业务高效运转。</p>
+        </div>
+
+        <div class="section">
+            <h2>技能</h2>
+            <ul>
+                <li>金融基础与合规认识</li>
+                <li>财务分析&Excel数据处理</li>
+                <li>金融法律素养</li>
+                <li>报告撰写与学习能力</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>教育经历 / 课程经历</h2>
+            <ul>
+                <li><strong>华东政法大学</strong> | 金融学 学士 (2024 - 至今)</li>
+                <li><strong>核心课程：</strong> 微观经济学、宏观经济学、货币金融学、金融法学、高等数学、线性代数、概率论</li>
+            </ul>
+        </div>
+
+        <p><strong>最后更新日期：</strong> 2026年3月16日</p>
+    </div>
+
+    <!-- 英文内容区块，使用 data-lang="en" 标记，初始隐藏 -->
+    <div data-lang="en">
+        <h1>Mohan Chang</h1>
+        <p><strong>University/Major:</strong> East China University of Political Science and Law| Bachelor of Finance</p>
+        <p><strong>Research Interest/Career Goal:</strong> Financial Analysis, Compliance Management, Data Support</p>
+        <p><strong>Contact:</strong>mohan_chang@163.com </p>
+
+        <div class="section">
+            <h2>About Me</h2>
+            <p>A finance undergraduate with a combined finance and legal background. Proficient in fundamental financial theories and compliance logic, skilled in financial analysis and data organization. Committed to supporting efficient financial operations with professional expertise.</p>
+        </div>
+
+        <div class="section">
+            <h2>Core Skills</h2>
+            <ul>
+                <li>Foundational Finance & Compliance Knowledge</li>
+                <li>Financial Analysis & Excel Data Processing</li>
+                <li>Financial Legal Literacy</li>
+                <li>Report Writing & Quick Learning Ability</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Education & Course Experience</h2>
+            <ul>
+                <li><strong>East China University of Political Science and Law</strong> | Bachelor of Finance (2024 - Present)</li>
+                <li><strong>Core Courses:</strong>Microeconomics, Macroeconomics, Monetary Finance, Financial Law, Advanced Mathematics, Linear Algebra, Probability Theory</li>
+            </ul>
+        </div>
+
+        <p><strong>Last Updated:</strong>  March 16, 2026</p>
+    </div>
+</div>
+
+<script>
+    const langSwitch = document.getElementById('lang-switch');
+    const zhContent = document.querySelector('[data-lang="zh"]');
+    const enContent = document.querySelector('[data-lang="en"]');
+
+    // 初始显示中文
+    zhContent.style.display = 'block';
+    enContent.style.display = 'none';
+
+    langSwitch.addEventListener('click', () => {
+        if (zhContent.style.display !== 'none') {
+            // 当前显示中文，切换到英文
+            zhContent.style.display = 'none';
+            enContent.style.display = 'block';
+            langSwitch.textContent = '中文';
+        } else {
+            // 当前显示英文，切换到中文
+            zhContent.style.display = 'block';
+            enContent.style.display = 'none';
+            langSwitch.textContent = 'English';
+        }
+    });
+</script>
+
+</body>
+</html>
